@@ -1,0 +1,187 @@
+.bliMedlemPage {
+  padding: 50px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pageTitle {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pageTitle h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.membershipPlans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin: 50px 0;
+}
+
+.plan {
+  display: flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.plan:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.popular {
+  border-color: var(--accent-primary);
+  position: relative;
+}
+
+.popular::before {
+  content: 'Populært';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.planHeader {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.planHeader h2 {
+  font-size: 1.6rem;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.price span {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.priceDesc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  min-height: 2em;
+  margin-top: 5px;
+}
+
+.planFeatures {
+  margin-bottom: 30px;
+  flex-grow: 1;
+}
+
+.planFeatures ul {
+  list-style: none;
+}
+
+.planFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  color: var(--text-secondary);
+}
+
+.planFeatures i {
+  font-size: 1.2rem;
+}
+
+.planFeatures .fa-check {
+  color: #28a745;
+}
+
+.howToJoin {
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  
+  align-items: center;
+}
+
+.howToJoin h2 {
+  font-size: 1.8rem;
+  margin-bottom: 40px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.step {
+  padding: 20px;
+}
+
+.stepIcon {
+  font-size: 2.8rem;
+  color: var(--accent-tertiary);
+  margin-bottom: 20px;
+}
+
+.step h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.step p {
+  color: var(--text-secondary);
+}
+
+.step a {
+  color: var(--accent-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+
+
+@media (min-width: 768px) {
+  .membershipPlans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .membershipPlans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
