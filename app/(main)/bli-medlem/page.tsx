@@ -8,7 +8,7 @@ import MembershipPlan from "../components/membershipPlan";
 const plans = [
   {
     title: "Maker Introduksjon",
-    price: "250 kr",
+    price: "250",
     priceDesc: "Kun for første måned",
     features: [
       "Perfekt for å prøve oss!",
@@ -19,7 +19,7 @@ const plans = [
   },
   {
     title: "Maker Hobby (1 mnd)",
-    price: "500 kr",
+    price: "500",
     priceDesc: "Betal månedlig",
     features: [
       "Full 24/7 tilgang",
@@ -29,37 +29,26 @@ const plans = [
   },
   {
     title: "Maker Hobby (6 mnd)",
-    price: "450 kr",
+    price: "450",
     priceDesc: "Spar 300 kr totalt",
     features: ["Full 24/7 tilgang", "Reservering av maskiner", "10% rabatt"],
     popular: true,
   },
   {
     title: "Maker Hobby (12 mnd)",
-    price: "400 kr",
+    price: "400",
     priceDesc: "Beste verdi! Spar 1200 kr.",
     features: ["Full 24/7 tilgang", "Reservering av maskiner", "20% rabatt"],
   },
   {
     title: "Maker Student",
-    price: "250 kr",
+    price: "250",
     priceDesc: "Kun for studenter",
     features: [
       "For studenter med lidenskap",
       "Full 24/7 tilgang",
       "Reservering av maskiner",
       "Samme pris som intro!",
-    ],
-  },
-  {
-    title: "Maker Familie",
-    price: "750 kr",
-    priceDesc: "For hele familien",
-    features: [
-      "Ta med familien på eventyr",
-      "Full 24/7 tilgang",
-      "Reservering av maskiner",
-      "Skap minner sammen",
     ],
   },
 ];
@@ -102,7 +91,7 @@ export default function BliMedlemPage() {
 
       <section className={styles.membershipPlans}>
         {plans.map((plan, i) => (
-          <MembershipPlan plan={plan} key={i} onClick={scrolling} />
+          <MembershipPlan plan={plan} key={i} />
         ))}
       </section>
 
@@ -128,10 +117,7 @@ export default function BliMedlemPage() {
             <h3>2. Les en skummel kontrakt</h3>
             <p>
               En av oss jager deg rundt makerspacet med{" "}
-              <a href="/files/Medlemsavtale.pdf" download>
-                medlemsavtalen
-              </a>
-              .
+              <Link href={"/kontrakt"}> Medlemsavtalen</Link>.
             </p>
           </div>
           <div className={styles.step}>
@@ -140,7 +126,7 @@ export default function BliMedlemPage() {
             </div>
             <h3>3. Betaling via Vipps</h3>
             <p>
-              Vipps medlemsavgiften to <strong>509204</strong>. Merk betalingen
+              Vipps medlemsavgiften til <strong>509204</strong>. Merk betalingen
               med navnet ditt.
             </p>
           </div>

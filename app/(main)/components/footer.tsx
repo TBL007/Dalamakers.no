@@ -41,29 +41,14 @@ export default function Footer() {
               <i className="fab fa-discord" />
             </a>
             <a
-              href="https://www.facebook.com/MakerspaceBrumunddal"
+              href="https://www.facebook.com/DalaMakers/"
               target="_blank"
               rel="noreferrer"
               aria-label="Følg DalaMakers på Facebook"
             >
               <i className="fab fa-facebook-square" />
             </a>
-            <a
-              href="https://www.youtube.com/channel/UCXolGCb12B-5y8amRNW5PMA"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Se DalaMakers på YouTube"
-            >
-              <i className="fab fa-youtube" />
-            </a>
-            <a
-              href="https://github.com/DalaMakers"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Utforsk DalaMakers på GitHub"
-            >
-              <i className="fab fa-github" />
-            </a>
+
             <a
               href="https://instagram.com/dala.makers"
               target="_blank"

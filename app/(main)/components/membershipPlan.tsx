@@ -10,21 +10,20 @@ interface Plan {
 
 interface ComponentProps {
   plan: Plan;
-  onClick: Function;
 }
 
-export default function MembershipPlan({ plan, onClick }: ComponentProps) {
+export default function MembershipPlan({ plan }: ComponentProps) {
   return (
     <article
       key={plan.title}
       className={`${styles.plan} ${plan.popular ? styles.popular : ""}`}
       style={{ cursor: "pointer" }}
-      onClick={() => onClick()}
+      onClick={() => window.open("https://qr.vipps.no/vp/iVkHrMj0p")}
     >
       <div className={styles.planHeader}>
         <h2>{plan.title}</h2>
         <p className={styles.price}>
-          {plan.price}
+          {plan.price} kr
           <span>/måned</span>
         </p>
         <p className={styles.priceDesc}>{plan.priceDesc}</p>

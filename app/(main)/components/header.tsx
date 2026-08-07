@@ -11,7 +11,7 @@ const links = [
   { href: "/", label: "Hjem" },
   { href: "/bli-medlem", label: "Bli medlem" },
   {
-    href: "https://www.google.com/maps/place/Dala+Makers/@60.8820654,10.9395469,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgID0m9OlAQ!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FAC9h4noKMb4_F6-dmLECw3dBBlmN1WvogCwaxBWAm7NuUbPOcRrltqF-FkogZBIs8XbaP9W7KUFdneCL24VpD0AqLcOz94SrK4vNLyU2m3SJI9sOr33i581YYzELCAtbIkwmIUqhPdV5%3Dw114-h86-k-no!7i3984!8i2988!4m7!3m6!1s0x4641df598a2afd09:0x6d49773f4d245b3!8m2!3d60.8821535!4d10.9390255!10e5!16s%2Fg%2F11gl4krr2g",
+    href: "/galleri",
     label: "Galleri",
     external: false,
   },

@@ -3,7 +3,6 @@ import Script from "next/script";
 import { Raleway } from "next/font/google";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
-import { SiteShell } from "./components/site-shell";
 
 const raleway = Raleway({
   variable: "--font-raleway",
@@ -35,7 +34,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           strategy="afterInteractive"
           crossOrigin="anonymous"
         />
-        <SiteShell>{children}</SiteShell>
+        {children}
       </body>
     </html>
   );
