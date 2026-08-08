@@ -11,14 +11,12 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <>
-      <body>
-        <Script
-          src="https://kit.fontawesome.com/130707beed.js"
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
-        <SiteShell>{children}</SiteShell>
-      </body>
+      <Script
+        src="https://kit.fontawesome.com/130707beed.js"
+        strategy="afterInteractive"
+        crossOrigin="anonymous"
+      />
+      <SiteShell>{children}</SiteShell>
     </>
   );
 }

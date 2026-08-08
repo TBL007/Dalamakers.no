@@ -1,8 +1,32 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Header from "../(main)/components/header";
+
+const PdfViewer = dynamic(() => import("@/app/(main)/components/pdf-viewer"), {
+  ssr: false,
+  loading: () => (
+    <p style={{ padding: "2rem", textAlign: "center" }}>Laster inn avtale...</p>
+  ),
+});
+
 export default function Kontrakt() {
   return (
-    <embed
-      src="/files/Medlemsavtale.pdf"
-      style={{ width: "100vw", height: "100vh" }}
-    ></embed>
+    <>
+      <Header />
+      <div
+        style={{
+          width: "90vw",
+          justifyContent: "right",
+          alignItems: "right",
+          display: "flex",
+        }}
+      >
+        <a href="/files/Medlemsavtale.pdf" download>
+          <i className="fas fa-print" />
+        </a>
+      </div>
+      <PdfViewer file="/files/Medlemsavtale.pdf" />{" "}
+    </>
   );
 }
