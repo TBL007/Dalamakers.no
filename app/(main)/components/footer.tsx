@@ -1,5 +1,5 @@
 import Image from "next/image";
-import styles from "./site-shell.module.css";
+import styles from "@/app/styles/site-shell.module.css";
 
 export default function Footer() {
   return (

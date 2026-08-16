@@ -20,5 +20,18 @@ nettsiden til Dalamakers
   - prøve å få kamera feed og miulighet til å åpne dør på website med logging og login ellr hva faen idk at this point bare gi opp ellr no
   
   ## wip
-   - prøve å legge til statuser med video / semi live bilde feed
+   - prøve å legge til statuser med video / semi live bilde feed done ndi streaming
+# setup
+## printer
+- set opp
+```.env
+PRINTERS=Xl_5 # komma separert liste
 
+# legg til disse for hver av printerne
+PRINTER_XL_5_URL=http://192.168.2.107 # ip til printer
+PRINTER_XL_5_API_KEY=pNUieJGB5S4LkpA # prusa link api key finnes på prusa connect 
+```
+
+### video
+- legg til stream på ndi
+- legg til obs stream fra ndi til mediamtx med navn til printer   /maskin får se

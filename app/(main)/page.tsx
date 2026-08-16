@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import styles from "./page.module.css";
+import styles from "@/app/styles/page.module.css";
 import Vipps from "./components/vipps";
 import ContactMap from "./components/contact-map";
 

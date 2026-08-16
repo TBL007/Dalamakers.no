@@ -12,26 +12,36 @@ export default function Home() {
   const [printers, setPrinters] = useState<Printer[]>([]);
 
   useEffect(() => {
-    fetch("/api/printers")
-      .then((res) => res.json())
-      .then((data) => {
-        console.log("Printers:", data);
+    async function loadPrinters() {
+      try {
+        const response = await fetch("/api/printers", {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
         setPrinters(data);
-      })
-      .catch((error) => {
+      } catch (error) {
         console.error("Failed to load printers:", error);
-      });
+      }
+    }
+
+    void loadPrinters();
   }, []);
 
   return (
-    <main>
+    <main className="dashboard-container">
       <div className="printer-grid">
         {printers.map((printer) => (
           <PrinterCard
             key={printer.id}
+            id={printer.id}
             name={printer.name}
             apiEndpoint={`/api/printers/${encodeURIComponent(printer.id)}`}
-            img={`/printers/${printer.id}.png`}
           />
         ))}
       </div>

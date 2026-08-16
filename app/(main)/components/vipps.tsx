@@ -1,4 +1,4 @@
-import styles from "../page.module.css";
+import styles from "@/app/styles/page.module.css";
 
 interface vippsProps {
   fixed: boolean;

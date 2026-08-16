@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import styles from "./site-shell.module.css";
+import styles from "@/app/styles/site-shell.module.css";
 import ThemeToggle from "./theme-toggle";
 
 const links = [

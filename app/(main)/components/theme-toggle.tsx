@@ -1,4 +1,4 @@
-import styles from "./site-shell.module.css";
+import styles from "@/app/styles/site-shell.module.css";
 
 interface ThemeToggleProps {
   theme: "light" | "dark";
