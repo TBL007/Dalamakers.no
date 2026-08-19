@@ -56,7 +56,7 @@ export async function GET(
       }
 
       const text = await response.text();
-
+      console.log(printerId, text);
       if (!response.ok) {
         return NextResponse.json({
           printer: printer.id,

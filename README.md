@@ -21,6 +21,7 @@ nettsiden til Dalamakers
   
   ## wip
    - prøve å legge til statuser med video / semi live bilde feed done ndi streaming
+   - legge til resten av printerne og maskinene finne api keys til i3 bla bla enne
 # setup
 ## printer
 - set opp

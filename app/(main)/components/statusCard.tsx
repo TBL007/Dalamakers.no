@@ -186,28 +186,30 @@ export default function PrinterCard({
         </div>
 
         {/* Live feed */}
-        <div className="feed-cell">
-          <button
-            onClick={() => setIsOverlayOpen(true)}
-            className="view-feed-btn"
-          >
-            <svg
-              className="btn-icon"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        {id && (
+          <div className="feed-cell">
+            <button
+              onClick={() => setIsOverlayOpen(true)}
+              className="view-feed-btn"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
-              />
-            </svg>
+              <svg
+                className="btn-icon"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                />
+              </svg>
 
-            <span>Live Feed</span>
-          </button>
-        </div>
+              <span>Live Feed</span>
+            </button>
+          </div>
+        )}
 
         {/* Error / attention message */}
         {showMessage && (
@@ -219,7 +221,7 @@ export default function PrinterCard({
           Video Modal
           ===================================================== */}
 
-      {isOverlayOpen && (
+      {id && isOverlayOpen && (
         <div className="overlay-backdrop">
           <div
             className="overlay-click-dismiss"
