@@ -15,7 +15,7 @@ export default function LiveVideo({ stream }: LiveVideoProps) {
 
     if (!video) return;
 
-    const streamUrl = `http://localhost:8888/${stream}/index.m3u8`;
+    const streamUrl = stream;
 
     let hls: Hls | null = null;
 

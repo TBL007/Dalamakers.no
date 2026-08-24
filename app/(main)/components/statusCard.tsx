@@ -5,9 +5,8 @@ import "../../styles/Printercard.css";
 import LiveVideo from "./Video";
 
 interface PrinterCardProps {
-  name: string;
+  printer: { name: string; live: string; id: string };
   apiEndpoint: string;
-  id: string;
 }
 
 interface PrinterData {
@@ -30,23 +29,31 @@ interface PrinterData {
 }
 
 export default function PrinterCard({
-  name,
+  printer,
   apiEndpoint,
-  id,
 }: PrinterCardProps) {
   const [status, setStatus] = useState("LOADING...");
   const [data, setData] = useState<PrinterData>({});
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+  const [hasPassed, setHasPassed] = useState(false);
+
+  useEffect(() => {
+    if (data.job && data.printer) return;
+
+    const timer = setTimeout(() => setHasPassed(true), 5000);
+    return () => clearTimeout(timer);
+  }, [data]);
 
   const getStatusColorClass = (statusText: string) => {
     const state = statusText.toUpperCase();
+    console.log(state);
 
     if (["PRINTING", "RUNNING"].includes(state)) {
-      return "status-green";
+      return "status-red";
     }
 
-    if (["OFFLINE", "ERROR", "AUTH_ERROR"].includes(state)) {
-      return "status-red";
+    if (["FINISHED", "IDLE", "READY"].includes(state)) {
+      return "status-green";
     }
 
     return "status-amber";
@@ -73,21 +80,35 @@ export default function PrinterCard({
       setStatus(printerState);
       setData(result);
     } catch (error) {
-      console.error(`Failed to fetch ${name}:`, error);
+      console.error(`Failed to fetch ${printer.name}:`, error);
 
       setStatus("ERROR");
     }
-  }, [apiEndpoint, name]);
+  }, [apiEndpoint, printer.name]);
 
   useEffect(() => {
-    void fetchStatus();
+    const initialFetch = setTimeout(() => void fetchStatus(), 0);
 
     const interval = setInterval(() => {
       void fetchStatus();
     }, 5000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialFetch);
+      clearInterval(interval);
+    };
   }, [fetchStatus]);
+
+  useEffect(() => {
+    if (!isOverlayOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOverlayOpen(false);
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [isOverlayOpen]);
 
   function formatTime(seconds: number | undefined) {
     if (
@@ -120,6 +141,10 @@ export default function PrinterCard({
     Boolean(data.printer?.message) &&
     ["ATTENTION", "ERROR", "PAUSED"].includes(state);
 
+  if (!data.job || !data.printer) {
+    if (hasPassed) return <div className="dashboard-message">Unable to load {printer.name}</div>;
+    return <div className="dashboard-message">LOADING... {printer.name}</div>;
+  }
   return (
     <>
       {/* =====================================================
@@ -129,7 +154,7 @@ export default function PrinterCard({
       <section className={`printer-row state-${state}`}>
         {/* Printer image */}
         <div className="image-cell">
-          <img src={`/printers/${name}.png`} alt={name} />
+          <img src={`/printers/${printer.id}.png`} alt={printer.name} />
         </div>
 
         {/* Main information */}
@@ -151,15 +176,15 @@ export default function PrinterCard({
                 className={`status-dot pulse ${getStatusColorClass(status)}`}
               />
 
-              <h2 className="printer-name">{name}</h2>
+              <h2 className="printer-name">{printer.name}</h2>
             </div>
 
             {/* Main details */}
 
             {/* Job information */}
-            {(data.job?.filename ||
-              isPrinting ||
-              data.job?.time_remaining !== undefined) && (
+            {data.job?.filename ||
+            isPrinting ||
+            data.job?.time_remaining !== undefined ? (
               <div className="job-line">
                 <div className="status-box">
                   {state} {progress && isPrinting && progress.toFixed(0) + "%"}
@@ -181,12 +206,14 @@ export default function PrinterCard({
                   </span>
                 )}
               </div>
+            ) : (
+              <div className="status-box">Ledig</div>
             )}
           </div>
         </div>
 
         {/* Live feed */}
-        {id && (
+        {printer.live && (
           <div className="feed-cell">
             <button
               onClick={() => setIsOverlayOpen(true)}
@@ -221,7 +248,7 @@ export default function PrinterCard({
           Video Modal
           ===================================================== */}
 
-      {id && isOverlayOpen && (
+      {printer.live && isOverlayOpen && (
         <div className="overlay-backdrop">
           <div
             className="overlay-click-dismiss"
@@ -233,12 +260,13 @@ export default function PrinterCard({
               <div className="modal-title-group">
                 <span className={`status-dot ${getStatusColorClass(status)}`} />
 
-                <h2 className="modal-title">{name}</h2>
+                <h2 className="modal-title">{printer.name}</h2>
 
                 <span className="modal-status-text">({status})</span>
               </div>
 
               <button
+                type="button"
                 onClick={() => setIsOverlayOpen(false)}
                 className="modal-close-btn"
                 aria-label="Close modal"
@@ -260,7 +288,7 @@ export default function PrinterCard({
             </div>
 
             <div className="media-canvas">
-              <LiveVideo stream={id} />
+              <LiveVideo stream={printer.live} />
             </div>
 
             <div className="modal-footer">

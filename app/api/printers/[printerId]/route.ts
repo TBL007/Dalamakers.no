@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPrinter, getPrinterIds } from "@/app/lib/printers";
+import { getMachine, getMachineIds } from "@/app/lib/Machines";
 
 export async function GET(
   request: NextRequest,
@@ -13,23 +13,21 @@ export async function GET(
 
   console.log("Printer requested:", printerId);
 
-  const configuredId = getPrinterIds().find(
-    (id) => id.toLowerCase() === printerId.toLowerCase(),
-  );
+  const configuredId = getMachine(printerId).id;
 
   if (!configuredId) {
     return NextResponse.json(
       {
         error: "Unknown printer",
         requested: printerId,
-        available: getPrinterIds(),
+        available: getMachineIds,
       },
       { status: 404 },
     );
   }
 
   try {
-    const printer = getPrinter(configuredId);
+    const printer = getMachine(configuredId);
 
     console.log(`Connecting to ${printer.url}`);
 

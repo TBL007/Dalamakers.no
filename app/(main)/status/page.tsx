@@ -1,37 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import PrinterCard from "../components/statusCard";
-
-interface Printer {
-  id: string;
-  name: string;
-}
+import { getMachines } from "@/app/lib/Machines";
 
 export default function Home() {
-  const [printers, setPrinters] = useState<Printer[]>([]);
-
-  useEffect(() => {
-    async function loadPrinters() {
-      try {
-        const response = await fetch("/api/printers", {
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        setPrinters(data);
-      } catch (error) {
-        console.error("Failed to load printers:", error);
-      }
-    }
-
-    void loadPrinters();
-  }, []);
+  const printers = getMachines();
 
   return (
     <main className="dashboard-container">
@@ -39,8 +10,7 @@ export default function Home() {
         {printers.map((printer) => (
           <PrinterCard
             key={printer.id}
-            id={printer.id}
-            name={printer.name}
+            printer={printer}
             apiEndpoint={`/api/printers/${encodeURIComponent(printer.id)}`}
           />
         ))}
