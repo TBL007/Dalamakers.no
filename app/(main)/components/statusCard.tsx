@@ -142,7 +142,12 @@ export default function PrinterCard({
     ["ATTENTION", "ERROR", "PAUSED"].includes(state);
 
   if (!data.job || !data.printer) {
-    if (hasPassed) return <div className="dashboard-message">Unable to load {printer.name}</div>;
+    if (hasPassed)
+      return (
+        <div className="dashboard-message" style={{ color: "red" }}>
+          Unable to load {printer.name}
+        </div>
+      );
     return <div className="dashboard-message">LOADING... {printer.name}</div>;
   }
   return (
@@ -154,7 +159,7 @@ export default function PrinterCard({
       <section className={`printer-row state-${state}`}>
         {/* Printer image */}
         <div className="image-cell">
-          <img src={`/printers/${printer.id}.png`} alt={printer.name} />
+          <img src={`/printers/${printer.id}.svg`} alt={printer.name} />
         </div>
 
         {/* Main information */}
