@@ -23,7 +23,7 @@ export default function Kontrakt() {
         }}
       >
         <a href="/files/Medlemsavtale.pdf" download>
-          <i className="fas fa-print" />
+          <i className="fas fa-download" />
         </a>
       </div>
       <PdfViewer file="/files/Medlemsavtale.pdf" />{" "}
