@@ -20,7 +20,7 @@ export function getMachines(): Machine[] {
   }));
 }
 
-export function getMachine(id: string): Machine | undefined {
+export function getMachine(id: string): Machine {
   const machines = getMachines();
 
   return machines.find((machine) => machine.id === id.toLowerCase()) as Machine;

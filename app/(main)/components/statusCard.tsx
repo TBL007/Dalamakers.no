@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useCallback } from "react";
 import "../../styles/Printercard.css";
-import LiveVideo from "./Video";
 
 interface PrinterCardProps {
   printer: { name: string; live: string; id: string };
@@ -217,91 +216,11 @@ export default function PrinterCard({
           </div>
         </div>
 
-        {/* Live feed */}
-        {printer.live && (
-          <div className="feed-cell">
-            <button
-              onClick={() => setIsOverlayOpen(true)}
-              className="view-feed-btn"
-            >
-              <svg
-                className="btn-icon"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
-                />
-              </svg>
-
-              <span>Live Feed</span>
-            </button>
-          </div>
-        )}
-
         {/* Error / attention message */}
         {showMessage && (
           <div className="message-row">{data.printer?.message}</div>
         )}
       </section>
-
-      {/* =====================================================
-          Video Modal
-          ===================================================== */}
-
-      {printer.live && isOverlayOpen && (
-        <div className="overlay-backdrop">
-          <div
-            className="overlay-click-dismiss"
-            onClick={() => setIsOverlayOpen(false)}
-          />
-
-          <div className="overlay-modal">
-            <div className="modal-header">
-              <div className="modal-title-group">
-                <span className={`status-dot ${getStatusColorClass(status)}`} />
-
-                <h2 className="modal-title">{printer.name}</h2>
-
-                <span className="modal-status-text">({status})</span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsOverlayOpen(false)}
-                className="modal-close-btn"
-                aria-label="Close modal"
-              >
-                <svg
-                  className="btn-icon"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            <div className="media-canvas">
-              <LiveVideo stream={printer.live} />
-            </div>
-
-            <div className="modal-footer">
-              <span>Endpoint: {apiEndpoint}</span>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
