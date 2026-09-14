@@ -16,7 +16,6 @@ const links = [
     external: false,
   },
   { href: "/kontakt-oss", label: "Kontakt oss" },
-  { href: "/status", label: "Maskin Status" },
 ];
 
 export default function Header() {
