@@ -1,61 +1,46 @@
 "use client";
 import Link from "next/link";
 import styles from "./page.module.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Vipps from "../components/vipps";
 import MembershipPlan from "../components/membershipPlan";
 
-const plans = [
-  {
-    title: "Maker Introduksjon",
-    price: "250",
-    priceDesc: "Kun for første måned",
-    features: [
-      "Perfekt for å prøve oss!",
-      "Full 24/7 tilgang",
-      "Tilgang til alle verktøy",
-      "50% rabatt",
-    ],
-  },
-  {
-    title: "Maker Hobby (1 mnd)",
-    price: "500",
-    priceDesc: "Betal månedlig",
-    features: [
-      "Full 24/7 tilgang",
-      "Reservering av maskiner",
-      "Tilgang til medlemskurs",
-    ],
-  },
-  {
-    title: "Maker Hobby (6 mnd)",
-    price: "450",
-    priceDesc: "Spar 300 kr totalt",
-    features: ["Full 24/7 tilgang", "Reservering av maskiner", "10% rabatt"],
-    popular: true,
-  },
-  {
-    title: "Maker Hobby (12 mnd)",
-    price: "400",
-    priceDesc: "Beste verdi! Spar 1200 kr.",
-    features: ["Full 24/7 tilgang", "Reservering av maskiner", "20% rabatt"],
-  },
-  {
-    title: "Maker Student",
-    price: "250",
-    priceDesc: "Kun for studenter",
-    features: [
-      "For studenter med lidenskap",
-      "Full 24/7 tilgang",
-      "Reservering av maskiner",
-      "Samme pris som intro!",
-    ],
-  },
-];
-
+interface Plan {
+  id: string;
+  name: string;
+  description: string;
+  priceOre: number;
+  price: string;
+  summary: string;
+  renewal: string;
+  durationDays: number;
+  visitCount: number | null;
+  purchaseOnce: boolean;
+  checkoutUrl: string;
+}
 export default function BliMedlemPage() {
   const signup = useRef<HTMLElement | null>(null);
+  const [plans, setPlans] = useState<Array<Plan>>(defaultPlans);
 
+  /*useEffect(() => {
+    const fetchPlans = async () => {
+      try {
+        const response = await fetch(
+          "https://www.memberkey.no/api/catalog/dalamakers/packages",
+        );
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        setPlans(data.packages);
+      } catch (error) {
+        console.error("Failed to fetch plans:", error);
+      }
+    };
+    fetchPlans();
+  }, []);*/
   const scrolling = () => {
     if (signup.current) {
       signup.current.scrollIntoView({
@@ -90,9 +75,8 @@ export default function BliMedlemPage() {
       </section>
 
       <section className={styles.membershipPlans}>
-        {plans.map((plan, i) => (
-          <MembershipPlan plan={plan} key={i} />
-        ))}
+        {plans &&
+          plans.map((plan) => <MembershipPlan plan={plan} key={plan.id} />)}
       </section>
 
       <section className={styles.howToJoin} ref={signup}>
@@ -147,3 +131,71 @@ export default function BliMedlemPage() {
     </main>
   );
 }
+
+const defaultPlans = [
+  {
+    id: "pkg_dala_intro",
+    name: "Maker introduksjon",
+    description: "Første måned, kun én gang. Deretter Maker hobby.",
+    priceOre: 25000,
+    price: "250 kr",
+    summary: "30 dager",
+    renewal: "per 30 dager",
+    durationDays: 30,
+    visitCount: null,
+    purchaseOnce: true,
+    checkoutUrl: "https://www.memberkey.no/dalamakers/pakke/pkg_dala_intro",
+  },
+  {
+    id: "pkg_dala_hobby",
+    name: "Maker hobby",
+    description: "Månedlig medlemskap med 24/7-tilgang og reservasjonsrett.",
+    priceOre: 50000,
+    price: "500 kr",
+    summary: "30 dager",
+    renewal: "per 30 dager",
+    durationDays: 30,
+    visitCount: null,
+    purchaseOnce: false,
+    checkoutUrl: "https://www.memberkey.no/dalamakers/pakke/pkg_dala_hobby",
+  },
+  {
+    id: "pkg_dala_year",
+    name: "Maker hobby år",
+    description: "Ett år. Samme tilgang, lavere pris per måned.",
+    priceOre: 480000,
+    price: "4 800 kr",
+    summary: "365 dager",
+    renewal: "per år",
+    durationDays: 365,
+    visitCount: null,
+    purchaseOnce: false,
+    checkoutUrl: "https://www.memberkey.no/dalamakers/pakke/pkg_dala_year",
+  },
+  {
+    id: "pkg_dala_student",
+    name: "Maker student",
+    description: "Månedlig medlemskap for studenter.",
+    priceOre: 25000,
+    price: "250 kr",
+    summary: "30 dager",
+    renewal: "per 30 dager",
+    durationDays: 30,
+    visitCount: null,
+    purchaseOnce: false,
+    checkoutUrl: "https://www.memberkey.no/dalamakers/pakke/pkg_dala_student",
+  },
+  {
+    id: "pkg_dala_family",
+    name: "Maker familie",
+    description: "Månedlig medlemskap for hele familien.",
+    priceOre: 75000,
+    price: "750 kr",
+    summary: "30 dager",
+    renewal: "per 30 dager",
+    durationDays: 30,
+    visitCount: null,
+    purchaseOnce: false,
+    checkoutUrl: "https://www.memberkey.no/dalamakers/pakke/pkg_dala_family",
+  },
+];

@@ -1,11 +1,17 @@
 import styles from "../bli-medlem/page.module.css";
 
 interface Plan {
+  id: string;
+  name: string;
+  description: string;
+  priceOre: number;
   price: string;
-  title: string;
-  priceDesc: string;
-  features: string[];
-  popular?: boolean;
+  summary: string;
+  renewal: string;
+  durationDays: number;
+  visitCount: number | null;
+  purchaseOnce: boolean;
+  checkoutUrl: string;
 }
 
 interface ComponentProps {
@@ -15,27 +21,27 @@ interface ComponentProps {
 export default function MembershipPlan({ plan }: ComponentProps) {
   return (
     <article
-      key={plan.title}
-      className={`${styles.plan} ${plan.popular ? styles.popular : ""}`}
+      key={plan.id}
+      className={`${styles.plan} ${/* plan.popular ? styles.popular : ""*/ ""}`}
       style={{ cursor: "pointer" }}
-      onClick={() => window.open("https://qr.vipps.no/vp/iVkHrMj0p")}
+      onClick={() => window.open(plan.checkoutUrl)}
     >
       <div className={styles.planHeader}>
-        <h2>{plan.title}</h2>
+        <h2>{plan.name}</h2>
         <p className={styles.price}>
-          {plan.price} kr
-          <span>/måned</span>
+          {plan.price}
+          <span>{plan.renewal}</span>
         </p>
-        <p className={styles.priceDesc}>{plan.priceDesc}</p>
+        <p className={styles.priceDesc}>{plan.description}</p>
       </div>
       <div className={styles.planFeatures}>
-        <ul>
+        {/*<ul>
           {plan.features?.map((feature) => (
             <li key={feature}>
               <i className="fas fa-check" /> {feature}
             </li>
           ))}
-        </ul>
+        </ul>*/}
       </div>
     </article>
   );

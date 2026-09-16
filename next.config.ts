@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig = {
-  output: "export", 
-   trailingSlash: true,
-    images: {
+  output: "export",
+  trailingSlash: true,
+  images: {
     unoptimized: true,
   },
 };

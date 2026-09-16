@@ -9,13 +9,13 @@ import ThemeToggle from "./theme-toggle";
 
 const links = [
   { href: "/", label: "Hjem" },
-  { href: "/bli-medlem", label: "Bli medlem" },
+  { href: "/bli-medlem/", label: "Bli medlem" },
   {
-    href: "/galleri",
+    href: "/galleri/",
     label: "Galleri",
     external: false,
   },
-  { href: "/kontakt-oss", label: "Kontakt oss" },
+  { href: "/kontakt-oss/", label: "Kontakt oss" },
 ];
 
 export default function Header() {
@@ -58,6 +58,7 @@ export default function Header() {
         >
           {links.map((link) => {
             const isActive = pathname === link.href;
+            console.log(link.href, pathname);
             const content = (
               <>
                 {link.label}
@@ -71,6 +72,7 @@ export default function Header() {
               <li key={link.href}>
                 {link.external ? (
                   <a
+                    onClick={() => setMenuOpen(false)}
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
@@ -82,6 +84,7 @@ export default function Header() {
                   </a>
                 ) : (
                   <Link
+                    onClick={() => setMenuOpen(false)}
                     href={link.href}
                     className={`${styles.navLink} ${
                       isActive ? styles.active : ""
