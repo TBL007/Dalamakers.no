@@ -88,7 +88,7 @@ export default function BliMedlemPage() {
             </div>
             <h3>1. Møt opp</h3>
             <p>
-              Vi er her på onsdager mellom 18-21. Passer det dårlig? Flere av
+              Vi er her på onsdager mellom 17-21. Passer det dårlig? Flere av
               oss er her utenom onsdager, er lyset på bank på. Du kan også sende
               oss en <a href="mailto:post@dalamakers.no">e-post</a> for å avtale
               en tid som passer. Eller sende oss en melding på messenger.
