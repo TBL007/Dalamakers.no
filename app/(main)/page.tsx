@@ -63,12 +63,12 @@ export default function Home() {
           <div className={styles.ctaIcon}>
             <i className="fas fa-door-open" aria-hidden="true" />
           </div>
-          <h2>Åpent Hus Hver Onsdag</h2>
+          <h2>Åpent Hus Hver Torsdag</h2>
           <p>
             Vil du se hva vi holder på med? Kom innom for en omvisning. Det er
             gratis og åpent for alle.
           </p>
-          <div className={styles.ctaTime}>Onsdager kl. 17:00 – 21:00</div>
+          <div className={styles.ctaTime}>Torsdager kl. 18:00 – 21:00</div>
         </div>
       </section>
 
